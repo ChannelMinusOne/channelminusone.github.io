@@ -1,19 +1,34 @@
-:root { color-scheme: dark; --bg: #14171b; --fg: #eceff1; --grey: #a3abb4; --line: #2b3138; --yellow: #f5c542; }
+@font-face { font-family: Anton; src: url(anton.woff) format("woff"); font-display: swap; }
+:root { --blue: #0000eb; --yellow: #f7b900; --red: #d3121b; --cream: #f3ead2; --black: #17171a; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 660px; margin: 0 auto; padding: 48px 20px 80px; }
-.bars { display: block; width: 100%; height: 14px; background: linear-gradient(90deg, #c8c8c8 0 14.28%, #c8c83c 0 28.57%, #3cc8c8 0 42.85%, #3cc83c 0 57.14%, #c83cc8 0 71.42%, #c83c3c 0 85.71%, #3c3cc8 0); }
-h1 { font-size: clamp(38px, 9vw, 60px); line-height: 1.1; margin: 34px 0 12px; letter-spacing: -.02em; }
-h2 { font-size: 15px; font-weight: 600; color: var(--grey); margin: 52px 0 10px; }
-.lead { font-size: 21px; line-height: 1.5; margin: 0; }
-.guide { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.guide li { display: grid; grid-template-columns: 82px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.guide time { font: 16px/29px ui-monospace, Consolas, Menlo, monospace; color: var(--grey); }
-.guide a { font-weight: 600; }
-.guide p { margin: 2px 0 0; color: var(--grey); }
+html { background: var(--blue); }
+body { margin: 0; overflow-x: hidden; color: #fff; font: 18px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 44px 22px 72px; display: grid; gap: 0 72px; }
+h1 { font: 400 clamp(68px, 19.5vw, 150px)/1.02 Anton, Impact, "Arial Narrow", sans-serif; text-transform: uppercase; margin: 0 0 20px; }
+h2 { font: 400 30px/1.2 Anton, Impact, sans-serif; text-transform: uppercase; margin: 44px 0 12px; }
+.lead { font-size: 21px; line-height: 1.45; margin: 0 0 30px; max-width: 34em; }
 a { color: var(--yellow); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.guide { margin: 0; padding: 0; list-style: none; counter-reset: k; }
+.guide li { counter-increment: k; position: relative; padding-left: 52px; margin-bottom: 20px; }
+.guide li::before { content: counter(k); position: absolute; left: 0; top: 2px; width: 34px; height: 32px; border-radius: 8px; background: var(--black); color: var(--cream); font: 400 20px/32px Anton, Impact, sans-serif; text-align: center; }
+.guide a { font-size: 21px; font-weight: 650; }
+.guide p { margin: 3px 0 0; }
+.guide time { opacity: .75; white-space: nowrap; }
+.remote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: start; width: min(100%, 360px); margin: 26px auto 0; padding: 30px 26px 34px; border-radius: 34px; background: var(--yellow); box-shadow: inset -9px -9px 0 #d99f00, inset 5px 5px 0 #ffd23f; }
+.key { display: grid; place-items: center; height: 72px; border-radius: 17px; background: var(--black); color: var(--cream); font: 400 36px/1 Anton, Impact, sans-serif; text-decoration: none; box-shadow: inset 0 3px 0 #45454b, 0 6px 0 #00000055; }
+a.key:hover { transform: translateY(2px); box-shadow: inset 0 3px 0 #45454b, 0 4px 0 #00000055; }
+a.key:active { transform: translateY(6px); box-shadow: inset 0 3px 0 #45454b; }
+.key.off { color: #55555c; }
+.key.red { grid-column: 1 / -1; height: 92px; border-radius: 46px; background: var(--red); font-size: 52px; box-shadow: inset 0 4px 0 #f0555c, 0 7px 0 #00000055; }
+a.key.red:hover { box-shadow: inset 0 4px 0 #f0555c, 0 5px 0 #00000055; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 ul { margin: 0; padding-left: 20px; }
-li { margin-bottom: 6px; }
-.foot { margin-top: 52px; }
-.foot a { margin-right: 18px; }
+ul li { margin-bottom: 6px; }
+.foot { margin: 40px 0 0; }
+.foot a { margin-right: 20px; font-weight: 600; }
+@media (min-width: 900px) {
+  main { grid-template-columns: 1fr 360px; padding-top: 64px; }
+  .text { grid-column: 1; }
+  .remote { grid-column: 2; grid-row: 1 / span 2; margin: 22px 0 0; transform: rotate(7deg); align-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) { .key { transition: transform .06s, box-shadow .06s; } }
