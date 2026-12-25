@@ -28,6 +28,7 @@ ul li { margin-bottom: 6px; }
 .foot a { margin-right: 20px; font-weight: 600; }
 @media (min-width: 900px) {
   main { grid-template-columns: 1fr 360px; padding-top: 64px; }
+  h1 { font-size: 118px; white-space: nowrap; }
   .text { grid-column: 1; }
   .remote { grid-column: 2; grid-row: 1 / span 2; margin: 22px 0 0; transform: rotate(7deg); align-self: start; }
 }
